@@ -1,0 +1,349 @@
+:root {
+  --bg: #0d0d0d;               
+  --surface: #161616;          
+  --card: #1e1e1e;             
+  --accent: #e8ff00;           
+  --text: #f0f0f0;             
+  --muted: #888;               
+  --border: #2a2a2a;           
+  --font-display: 'Bebas Neue', sans-serif;  
+  --font-body: 'Nunito', sans-serif;         
+  --radius: 12px;              
+}
+
+/* Reset básico */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Hacemos que el scroll entre secciones sea suave al clickear los links del nav */
+html { scroll-behavior: smooth; }
+
+/* Estilos base del body */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden; 
+}
+
+/* Las imágenes no se salen de su contenedor */
+img { display: block; max-width: 100%; }
+
+/* Sacamos el subrayado y el color azul por defecto de los links */
+a { text-decoration: none; color: inherit; }
+
+/* Sacamos los puntos de las listas */
+ul { list-style: none; }
+
+
+/* Centramos el título y subtítulo de cada sección */
+.section-header { text-align: center; margin-bottom: 3rem; }
+
+/* Título principal de cada sección */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4rem); 
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+/* Subtítulo debajo del título */
+.section-sub { color: var(--muted); margin-top: 0.5rem; }
+
+
+/* --- Estilos de los botones --- */
+
+/* Estilo base compartido por todos los botones */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: 0.25s ease;
+}
+
+/* Botón principal */
+.btn--primary { background: var(--accent); color: #000; }
+.btn--primary:hover { background: #fff; }
+
+/* Botón con borde */
+.btn--outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+.btn--outline:hover { background: var(--accent); color: #000; }
+
+/* Variante que ocupa todo el ancho, usada en el botón del formulario */
+.btn--full { width: 100%; text-align: center; }
+
+
+  /* HEADER */
+.header {
+  position: sticky;   
+  top: 0;
+  z-index: 100;       
+  background: rgba(13,13,13,0.92); 
+  border-bottom: 1px solid var(--border);
+}
+
+/* Contenedor interno del header */
+.header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Logo de la marca */
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 3px;
+  color: var(--accent);
+}
+
+/* Texto "streetwear" debajo del logo */
+.logo-tag {
+  font-size: 0.65rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+
+/* --- Lista de navegación del header --- */
+
+/* Los links del nav se ponen en fila con espacio entre ellos */
+.nav__list { display: flex; gap: 2rem; align-items: center; }
+
+/* Estilo de cada link del nav */
+.nav__link {
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text);
+  transition: color 0.25s;
+}
+.nav__link:hover { color: var(--accent); }
+
+
+
+/* ========================
+  HERO (sección de inicio)
+======================== */
+.hero {
+  min-height: 90vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: radial-gradient(ellipse at 70% 50%, rgba(232,255,0,0.06) 0%, transparent 60%);
+}
+
+/* Contenido de texto del hero (izquierda) */
+.hero__content { flex: 1; max-width: 560px; }
+
+/* Texto pequeño arriba del título principal */
+.hero__eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+/* Título principal del hero, grande y con la fuente display */
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  line-height: 0.95;
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+
+/* Subtítulo descriptivo del hero */
+.hero__sub { color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
+
+/* Contenedor de la imagen del hero (derecha) */
+.hero__media {
+  flex: 1;
+  max-width: 500px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* La imagen ocupa todo el espacio de su contenedor */
+.hero__img { width: 100%; height: 100%; object-fit: cover; }
+
+
+/*PRODUCTOS*/
+.productos { padding: 5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+
+/* Contenedor de las cards */
+.productos__grid { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; }
+
+/* Cada card de producto */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  flex: 1 1 280px;   
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s;
+}
+/* La card sube un poco */
+.card:hover { transform: translateY(-6px); }
+
+/* Contenedor de la imagen de la card */
+.card__img-wrap { height: 220px; overflow: hidden; }
+.card__img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Parte inferior de la card con el texto */
+.card__body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.card__name { font-family: var(--font-display); font-size: 1.4rem; color: #fff; }
+.card__desc { font-size: 0.875rem; color: var(--muted); flex: 1; }
+.card__price { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+
+
+/*RESEÑAS*/
+.resenas { padding: 5rem 1.5rem; background: var(--surface); }
+
+/* 3 columnas iguales para las reseñas */
+.resenas__grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Cada card de reseña */
+.review {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.review:hover { border-color: var(--accent); }
+.review__text { font-size: 0.9rem; font-style: italic; flex: 1; }
+.review__author { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+
+
+
+/*CONTACTO*/
+.contacto { padding: 5rem 1.5rem; background: var(--bg); }
+
+/* Contenedor interno con dos columnas */
+.contacto__inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 4rem; align-items: flex-start; }
+
+/* Columna de información de contacto */
+.contacto__info { flex: 1; }
+.contacto__info .section-title { text-align: left; margin-bottom: 1rem; }
+.contacto__info p { color: var(--muted); margin-bottom: 1.5rem; }
+
+/* Lista de datos (mail, whatsapp, instagram) */
+.contacto__details { display: flex; flex-direction: column; gap: 0.75rem; }
+.contacto__details li { display: flex; align-items: center; gap: 0.75rem; }
+.contacto__details li i { color: var(--accent); width: 20px; }
+
+/* Columna del formulario */
+.contacto__form-wrap { flex: 1; }
+
+/* El formulario apila sus campos en columna */
+.contacto__form { display: flex; flex-direction: column; gap: 1rem; }
+.contacto__form label { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+
+/* Campos de texto del formulario */
+.contacto__form input, .contacto__form textarea {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.875rem 1rem;
+  width: 100%;
+  resize: vertical; 
+}
+/* El borde se pone amarillo cuando está enfocado */
+.contacto__form input:focus, .contacto__form textarea:focus { outline: none; border-color: var(--accent); }
+.contacto__form input::placeholder, .contacto__form textarea::placeholder { color: var(--muted); }
+
+
+/*FOOTER*/ 
+.footer { background: var(--surface); border-top: 1px solid var(--border); padding: 2rem 1.5rem 1rem; }
+
+/* Fila principal */
+.footer__inner {
+  max-width: 1200px; margin: 0 auto; padding-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Nombre de la marca */
+.footer__brand { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 2px; color: var(--accent); }
+
+/* Links de navegación */
+.footer__nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.footer__nav a { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--muted); transition: color 0.25s; }
+.footer__nav a:hover { color: var(--accent); }
+
+/* Íconos de redes sociales */
+.footer__socials { display: flex; gap: 1rem; font-size: 1.25rem; }
+.footer__socials a { color: var(--muted); transition: color 0.25s; }
+.footer__socials a:hover { color: var(--accent); }
+
+/* Créditos al pie */
+.footer__copy { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 1rem; }
+
+
+/*MEDIA QUERIES*/
+
+/* Tablets y pantallas medianas */
+@media (max-width: 768px) {
+
+  /* El hero pasa a una columna */
+  .hero { flex-direction: column; min-height: auto; padding: 3rem 1.25rem; text-align: center; }
+  .hero__media { max-width: 100%; width: 100%; }
+
+  /* Las cards pasan a 2 por fila */
+  .card { flex: 1 1 calc(50% - 0.5rem); max-width: 100%; }
+
+  /* Las reseñas pasan a 2 columnas */
+  .resenas__grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* El contacto pasa a una columna */
+  .contacto__inner { flex-direction: column; gap: 2.5rem; }
+
+  /* El footer apila todo al centro */
+  .footer__inner { flex-direction: column; text-align: center; }
+  .footer__nav, .footer__socials { justify-content: center; }
+}
+
+/* Celulares y pantallas chicos */
+@media (max-width: 480px) {
+  /* Las cards ocupan todo el ancho, de a una por fila */
+  .card { flex: 1 1 100%; }
+
+  /* Las reseñas van de a una por fila */
+  .resenas__grid { grid-template-columns: 1fr; }
+
+  /* Reducimos un poco el título para que entre bien */
+  .hero__title { font-size: 3rem; }
+}
