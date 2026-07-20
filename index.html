@@ -1,51 +1,115 @@
 <!DOCTYPE html>
 <html lang="es">
+
+<!-- ========================================
+  HEAD
+  Acá va el título de la página, los links a los estilos y fuentes externas.
+======================================== -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RopaMia – Tu Estilo, Tu Identidad</title>
 
+  <!-- Estilos propios -->
   <link rel="stylesheet" href="styles.css" />
 
+  <!-- Google Fonts: Bebas Neue para títulos, Nunito para el cuerpo -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
 
+  <!-- Font Awesome: íconos de redes, carrito, etc. -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
+
+
 <body>
 
-  <!--HEADER-->
+  <!-- ========================================
+    HEADER
+    Barra fija arriba con el logo, los links
+    de navegación y el botón del carrito.
+  ======================================== -->
   <header class="header">
     <div class="header__inner">
 
-      <!-- Logo de la tienda -->
+      <!-- Logo -->
       <div class="header__logo">
         <span class="logo-text">RopaMia</span>
         <span class="logo-tag">streetwear</span>
       </div>
 
-      <!-- Navegación principal con lista desordenada de links internos -->
+      <!-- Nav: lista desordenada con links internos -->
       <nav class="nav">
         <ul class="nav__list">
-          <li><a href="#inicio" class="nav__link">Inicio</a></li>
+          <li><a href="#inicio"   class="nav__link">Inicio</a></li>
           <li><a href="#productos" class="nav__link">Productos</a></li>
-          <li><a href="#resenas" class="nav__link">Reseñas</a></li>
+          <li><a href="#resenas"  class="nav__link">Reseñas</a></li>
           <li><a href="#contacto" class="nav__link">Contacto</a></li>
         </ul>
       </nav>
+
+      <!-- Botón del carrito con contador (el número lo actualiza carrito.js) -->
+      <button class="carrito-btn" id="carritoBtn" aria-label="Abrir carrito">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="carrito-contador" id="carritoContador">0</span>
+      </button>
 
     </div>
   </header>
 
 
+  <!-- ========================================
+    CARRITO
+    Panel lateral que se abre desde la derecha.
+    El overlay es el fondo oscuro que aparece detrás.
+    Todo el comportamiento lo maneja carrito.js.
+  ======================================== -->
+
+  <!-- Fondo oscuro al abrir el carrito -->
+  <div class="carrito-overlay" id="carritoOverlay"></div>
+
+  <!-- Panel con los productos, total y botón de compra -->
+  <aside class="carrito-panel" id="carritoPanel">
+
+    <div class="carrito-panel__header">
+      <h2 class="carrito-panel__titulo">Tu carrito</h2>
+      <button class="carrito-panel__cerrar" id="carritoCerrar" aria-label="Cerrar carrito">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Acá carrito.js inyecta los ítems dinámicamente -->
+    <div class="carrito-panel__items" id="carritoItems">
+      <p class="carrito-vacio" id="carritoVacio">Tu carrito está vacío.</p>
+    </div>
+
+    <!-- Footer del panel: total y botón (oculto cuando el carrito está vacío) -->
+    <div class="carrito-panel__footer" id="carritoFooter">
+      <div class="carrito-total">
+        <span>Total:</span>
+        <span id="carritoTotal">$0</span>
+      </div>
+      <button class="btn btn--primary btn--full">Finalizar compra</button>
+    </div>
+
+  </aside>
+
+
+  <!-- ========================================
+    MAIN
+    Contenido principal de la página dividido
+    en 4 secciones: inicio, productos, reseñas y contacto.
+  ======================================== -->
   <main>
 
 
-    <!--SECCIÓN INICIO (HERO)-->
+    <!-- ---- SECCIÓN INICIO ----
+      Hero con imagen y texto de bienvenida.
+      La imagen es el elemento multimedia del proyecto.
+    -->
     <section id="inicio" class="hero">
 
-      <!-- Texto del hero: título, subtítulo y botón de acción -->
       <div class="hero__content">
         <p class="hero__eyebrow">Nueva colección para este 2026</p>
         <h1 class="hero__title">Tu ropa,<br>tu identidad.</h1>
@@ -53,7 +117,7 @@
         <a href="#productos" class="btn btn--primary">Ver productos</a>
       </div>
 
-      <!-- Imagen principal del hero (elemento multimedia) -->
+      <!-- Imagen principal (multimedia) -->
       <div class="hero__media">
         <img
           src="img/air jordan 1 high spiderman across the spiderverse.jpg"
@@ -64,7 +128,12 @@
 
     </section>
 
-      <!--SECCIÓN PRODUCTOS-->
+
+    <!-- ---- SECCIÓN PRODUCTOS ----
+      Cards organizadas con Flexbox.
+      Cada article tiene data-nombre y data-precio
+      que carrito.js usa al hacer click en "Agregar al carrito".
+    -->
     <section id="productos" class="productos">
 
       <div class="section-header">
@@ -72,57 +141,44 @@
         <p class="section-sub">Selección de marcas top — Nike, Adidas y más</p>
       </div>
 
-      <!-- Contenedor flex de las cards -->
       <div class="productos__grid">
 
-        <!-- Card 1: Nike Sportswear Club Fleece -->
-        <article class="card">
+        <!-- Primer Producto -->
+        <article class="card" data-nombre="Nike Sportswear Club Fleece" data-precio="110000">
           <div class="card__img-wrap">
-            <img
-              src="img/nike sportswear club fleece.jpg"
-              alt="Campera Nike bordado"
-              class="card__img"
-            />
+            <img src="img/nike sportswear club fleece.jpg" alt="Campera Nike" class="card__img" />
           </div>
           <div class="card__body">
             <h3 class="card__name">Nike Sportswear Club Fleece</h3>
             <p class="card__desc">Campera Nike con gorro y cierre completo. Algodón, logotipo bordado. Talle XS–XL.</p>
             <p class="card__price">$110.000</p>
-            <button class="btn btn--outline">Agregar al carrito</button>
+            <button class="btn btn--outline btn-agregar">Agregar al carrito</button>
           </div>
         </article>
 
-        <!-- Card 2: Zapatillas Adidas x Los Simpsons -->
-        <article class="card">
+        <!-- Segundo Producto -->
+        <article class="card" data-nombre="Zapatillas Adidas x Los Simpsons" data-precio="250000">
           <div class="card__img-wrap">
-            <img
-              src="img/adidas x simpsons.jpg"
-              alt="Zapatillas Adidas x Los Simpsons"
-              class="card__img"
-            />
+            <img src="img/adidas x simpsons.jpg" alt="Zapatillas Adidas x Los Simpsons" class="card__img" />
           </div>
           <div class="card__body">
             <h3 class="card__name">Zapatillas Adidas x Los Simpsons</h3>
             <p class="card__desc">Collaboracion con Los Simpsons. Diseño exclusivo, edición limitada.</p>
             <p class="card__price">$250.000</p>
-            <button class="btn btn--outline">Agregar al carrito</button>
+            <button class="btn btn--outline btn-agregar">Agregar al carrito</button>
           </div>
         </article>
 
-        <!-- Card 3: Camiseta Argentina Suplente 2026 -->
-        <article class="card">
+        <!-- Tercer Producto -->
+        <article class="card" data-nombre="Camiseta Argentina Suplente 2026-27" data-precio="89999">
           <div class="card__img-wrap">
-            <img
-              src="img/remera argentina alternativa 2026.jpg"
-              alt="Camiseta Argentina Alternativa 2026"
-              class="card__img"
-            />
+            <img src="img/remera argentina alternativa 2026.jpg" alt="Camiseta Argentina 2026" class="card__img" />
           </div>
           <div class="card__body">
             <h3 class="card__name">Camiseta Argentina Suplente 2026-27</h3>
             <p class="card__desc">Camiseta Oficial Alternativa de la Selección Argentina 2026. Tela liviana y transpirable.</p>
             <p class="card__price">$89.999</p>
-            <button class="btn btn--outline">Agregar al carrito</button>
+            <button class="btn btn--outline btn-agregar">Agregar al carrito</button>
           </div>
         </article>
 
@@ -130,7 +186,9 @@
     </section>
 
 
-    <!--SECCIÓN RESEÑAS-->
+    <!-- ---- SECCIÓN RESEÑAS ----
+      Opiniones de clientes organizadas con CSS Grid.
+    -->
     <section id="resenas" class="resenas">
 
       <div class="section-header">
@@ -138,11 +196,10 @@
         <p class="section-sub">Opinion de nuestros clientes</p>
       </div>
 
-      <!-- Grid de reseñas -->
       <div class="resenas__grid">
 
         <div class="review">
-          <p class="review__text">"La campera Nike llegó en dos días y la calidad es increible. Definitivamente vuelvo a comprar."</p>
+          <p class="review__text">"La campera Nike llegó en dos días y la calidad es increible. Definitivamente volveré a comprar."</p>
           <p class="review__author">— Abigail C., Buenos Aires</p>
         </div>
 
@@ -160,13 +217,17 @@
     </section>
 
 
-    <!--SECCIÓN CONTACTO-->
+    <!-- ---- SECCIÓN CONTACTO ----
+      Formulario conectado a Formspree.
+      Reemplazá YOUR_FORM_ID con tu ID de formspree.io.
+      Esta sección es responsiva con Media Queries.
+    -->
     <section id="contacto" class="contacto">
       <div class="contacto__inner">
 
-        <!-- Información de contacto: mail, whatsapp, instagram -->
+        <!-- Info de contacto -->
         <div class="contacto__info">
-          <h2 class="section-title">Contacto</h2>
+          <h2 class="section-title">contacto</h2>
           <p>¿Tenés alguna consulta sobre los talles, envíos o productos? Mandanos un mensaje y te respondemos en el día.</p>
           <ul class="contacto__details">
             <li><i class="fa-solid fa-envelope"></i> hola@ropamia.com.ar</li>
@@ -175,26 +236,18 @@
           </ul>
         </div>
 
-        <!-- Formulario de contacto con Formspree -->
+        <!-- Formulario -->
         <div class="contacto__form-wrap">
-          <form
-            class="contacto__form"
-            action="https://formspree.io/f/YOUR_FORM_ID"
-            method="POST"
-          >
-            <!-- Campo nombre -->
+          <form class="contacto__form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
             <label for="nombre">Nombre</label>
             <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
 
-            <!-- Campo correo electrónico -->
             <label for="email">Correo electrónico</label>
             <input type="email" id="email" name="email" placeholder="tu@correo.com" required />
 
-            <!-- Campo mensaje -->
             <label for="mensaje">Mensaje</label>
             <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribí tu consulta acá..." required></textarea>
 
-            <!-- Botón de envío -->
             <button type="submit" class="btn btn--primary btn--full">
               <i class="fa-solid fa-paper-plane"></i> Enviar mensaje
             </button>
@@ -204,17 +257,20 @@
       </div>
     </section>
 
+
   </main>
 
 
-  <!--FOOTER--> 
+  <!-- ========================================
+    FOOTER
+    Pie de página con el nombre de la marca,
+    links de navegación rápida y redes sociales.
+  ======================================== -->
   <footer class="footer">
     <div class="footer__inner">
 
-      <!-- Nombre de la marca -->
       <p class="footer__brand">RopaMia &copy; 2026</p>
 
-      <!-- Links de navegación rápida -->
       <nav class="footer__nav">
         <a href="#inicio">Inicio</a>
         <a href="#productos">Productos</a>
@@ -222,7 +278,6 @@
         <a href="#contacto">Contacto</a>
       </nav>
 
-      <!-- Íconos de redes sociales -->
       <div class="footer__socials">
         <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
         <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
@@ -230,8 +285,12 @@
       </div>
 
     </div>
-    <p class="footer__copy">Pagina Diseñada Para La Pre-Entrega Por Lucas Camacho</p>
+    <p class="footer__copy"> Proyecto Diseñado Por Lucas Camacho</p>
   </footer>
+
+  
+  <script src="carrito.js"></script>
+
 
 </body>
 </html>
